@@ -1,4 +1,4 @@
-const CACHE = 'vfr-radio-phrase-guide-v1';
+const CACHE = 'vfr-radio-phrase-guide-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -23,18 +23,34 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// HTML pages: network first (a site update shows on the next visit), cache as
+// the offline fallback. Other files: cache first, refreshed in the background.
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+
+  const update = fetch(request).then((response) => {
+    if (response.status === 200) {
+      const copy = response.clone();
+      caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+    }
+    return response;
+  });
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      update.catch(() => caches.match(request).then((cached) => cached || caches.match('./index.html')))
+    );
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetched = fetch(event.request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(event.request, copy));
-          return response;
-        })
-        .catch(() => cached);
-      return cached || fetched;
+    caches.match(request).then((cached) => {
+      if (cached) {
+        event.waitUntil(update.catch(() => {}));
+        return cached;
+      }
+      return update;
     })
   );
 });
