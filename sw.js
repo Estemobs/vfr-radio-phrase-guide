@@ -23,17 +23,16 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Pages HTML : réseau d'abord (une mise à jour du site est visible dès la
-// visite suivante), cache en secours hors-ligne.
-// Autres fichiers : cache d'abord, rafraîchi en arrière-plan.
+// HTML pages: network first (a site update shows on the next visit), cache as
+// the offline fallback. Other files: cache first, refreshed in the background.
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
 
   const update = fetch(request).then((response) => {
-    if (response.ok) {
+    if (response.status === 200) {
       const copy = response.clone();
-      caches.open(CACHE).then((cache) => cache.put(request, copy));
+      caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
     }
     return response;
   });
