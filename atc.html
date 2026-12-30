@@ -229,7 +229,7 @@
     font-size: 16px;
   }
 
-  /* Responsive pour mobile */
+  /* Responsive layout for mobile */
   @media (max-width: 768px) {
     .phonetic-grid {
       grid-template-columns: repeat(2, 1fr);
@@ -281,12 +281,12 @@
 
 <form id="atcForm" onsubmit="generatePhrases(event)">
 
-  <!-- Menu déroulant alphabet phonétique avec convertisseur -->
+  <!-- Phonetic alphabet drop-down with converter -->
   <div class="phonetic-helper">
     <details>
       <summary><strong>🎯 Alphabet phonétique aviation</strong></summary>
       
-      <!-- Convertisseur intégré -->
+      <!-- Built-in converter -->
       <div style="margin: 15px; padding: 15px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px;">
         <h4 style="margin: 0 0 10px 0; color: #dc3545;">🔄 Convertisseur alphabet phonétique</h4>
         <label for="phoneticInput">Tapez un mot :</label>
@@ -296,7 +296,7 @@
         </div>
       </div>
 
-      <!-- Alphabet phonétique -->
+      <!-- Phonetic alphabet -->
       <div class="phonetic-grid">
         <div class="phonetic-item"><strong>A</strong> - Alpha</div>
         <div class="phonetic-item"><strong>B</strong> - Bravo</div>
@@ -352,7 +352,7 @@
   <label for="altitude" data-fr="Altitude (pieds) - optionnel" data-en="Altitude (feet) - optional">Altitude (pieds) - optionnel</label>
   <input type="text" id="altitude" name="altitude" placeholder="Ex: 3500 (laissez vide si inconnue)" onchange="toggleAltitudeButtons()" oninput="toggleAltitudeButtons()" />
   
-  <!-- Boutons type d'altitude (affichés seulement si altitude renseignée) -->
+  <!-- Altitude type buttons (shown only when an altitude is set) -->
   <div id="altitudeTypeButtons" style="display: none; margin-top: 5px;">
     <button type="button" id="alt-type-feet" class="alt-type-btn-small active" onclick="setAltitudeType('feet')" data-fr="Pieds" data-en="Feet">Pieds</button>
     <button type="button" id="alt-type-fl" class="alt-type-btn-small" onclick="setAltitudeType('fl')" data-fr="FL" data-en="FL">FL</button>
@@ -374,12 +374,12 @@
 
 <script>
 let siteLang = 'fr';
-let commLang = 'en';  // ANGLAIS par défaut pour les communications radio
+let commLang = 'en';  // radio calls are in English by default
 let flightType = 'ifr';
 let chartsStatus = 'outdated';
 let altitudeType = 'feet';
 
-// Dictionnaire alphabet phonétique OACI
+// ICAO phonetic alphabet
 const phoneticAlphabet = {
   'A': 'Alpha', 'B': 'Bravo', 'C': 'Charlie', 'D': 'Delta', 'E': 'Echo',
   'F': 'Foxtrot', 'G': 'Golf', 'H': 'Hotel', 'I': 'India', 'J': 'Juliet',
@@ -390,7 +390,7 @@ const phoneticAlphabet = {
   '5': 'Five', '6': 'Six', '7': 'Seven', '8': 'Eight', '9': 'Nine'
 };
 
-// Fonction pour convertir un callsign en alphabet phonétique
+// Convert a callsign to the phonetic alphabet
 function convertToPhonetic(callsign) {
   return callsign.toUpperCase().split('').map(char => {
     if (phoneticAlphabet[char]) {
@@ -398,12 +398,12 @@ function convertToPhonetic(callsign) {
     } else if (char === '-') {
       return '-';
     } else {
-      return char; // caractères non convertibles (espaces, etc.)
+      return char; // characters that cannot be converted (spaces, etc.)
     }
   }).join(' ');
 }
 
-// Écouter les changements dans l'input du convertisseur simplifié
+// Update the converter while the user types
 document.addEventListener('DOMContentLoaded', function() {
   const phoneticInput = document.getElementById('phoneticInput');
   const phoneticResult = document.getElementById('phoneticResult');
@@ -673,14 +673,14 @@ const explanations = {
 
 const phrases = {
   fr: [
-    // Contact initial départ - PHRASÉOLOGIE EXACTE selon demande utilisateur
+    // Initial departure contact - exact phraseology
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo) => {
-      // Structure EXACTE : Tour + callsign + parking + type + clearance pour + destination + information ATIS
+      // Exact structure: tower + callsign + parking + type + clearance + destination + ATIS information
       let base = `Tour ${dep}, ${callsign || "Victor Juliet Zero Five"}, parking ${parkingDep}, ${flightType.toUpperCase()}, clearance pour ${arr}, information ${atisInfo}`;
       base += '.';
       return `<span class="phrase">${base}</span>`;
     },
-    // Confirmation répétition clairance (readback)
+    // Clearance readback
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo, qnh) => {
       let altText = formatAltitude(alt, altType, 'fr');
       let qnhText = qnh ? `, QNH ${qnh}` : '';
@@ -688,11 +688,11 @@ const phrases = {
       base += '.';
       return `<span class="phrase">${base}</span>`;
     },
-    // Demande push and start
+    // Push and start request
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo) => {
       return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, demande repoussage et démarrage moteurs.</span>`;
     },
-    // Push and start facing (nouveau menu déroulant)
+    // Push and start facing (drop-down)
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo) => {
       if (commLang === 'fr') {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, repoussage et démarrage face <select id="pushDirectionSelect" onchange="updatePushPhrase()" style="display: inline; width: auto; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc;"><option value="">---</option><option value="east">Est</option><option value="west">Ouest</option><option value="north">Nord</option><option value="south">Sud</option></select>.</span>`;
@@ -700,7 +700,7 @@ const phrases = {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, push and start facing <select id="pushDirectionSelect" onchange="updatePushPhrase()" style="display: inline; width: auto; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc;"><option value="">---</option><option value="east">Est</option><option value="west">Ouest</option><option value="north">Nord</option><option value="south">Sud</option></select>.</span>`;
       }
     },
-    // Demande roulage
+    // Taxi request
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo) => {
       if (commLang === 'fr') {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, prêt pour roulage.</span>`;
@@ -716,7 +716,7 @@ const phrases = {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, taxi for runway ${rDep} via <input type="text" id="taxiRouteInput" placeholder="A, B2, holding point..." style="display: inline; width: 300px; padding: 4px; margin: 0 4px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">.</span>`;
       }
     },
-    // Prêt décollage
+    // Ready for takeoff
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo, qnh) => {
       if (commLang === 'fr') {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, prêt pour décollage piste ${rDep}.</span>`;
@@ -724,11 +724,11 @@ const phrases = {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, ready for takeoff runway ${rDep}.</span>`;
       }
     },
-    // Autorisé décollage
+    // Cleared for takeoff
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo, qnh) => {
       return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, autorisé décollage piste ${rDep}, après décollage cap <input type="text" placeholder="090" style="display: inline; width: 60px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;"> et contact radar sur <input type="text" placeholder="121.9" style="display: inline; width: 80px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">.</span>`;
     },
-    // Contact départ IFR
+    // IFR departure contact
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo, qnh) => {
       let altText = formatAltitude(alt, altType, commLang);
       if (commLang === 'fr') {
@@ -737,7 +737,7 @@ const phrases = {
         return `<span class="phrase"><input type="text" placeholder="Tower name" style="display: inline; width: 150px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">, ${callsign || "Victor Juliet Zero Five"}, climbing ${altText}, ${flightType.toUpperCase()} to ${arr}. Good day, we are passing <input type="text" placeholder="position/altitude" style="display: inline; width: 150px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">.</span>`;
       }
     },
-    // Transition zone de contrôle
+    // Control zone transition
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       const altText = formatAltitude(alt, altType, commLang);
       if (commLang === 'fr') {
@@ -746,7 +746,7 @@ const phrases = {
         return `<span class="phrase"><input type="text" placeholder="Control zone name (e.g., Paris Control)" style="display: inline; width: 220px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">, ${callsign || "Victor Juliet Zero Five"}, <input type="text" placeholder="position (optional)" style="display: inline; width: 150px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">, ${altText}, ${flightType.toUpperCase()} to ${arr}.</span>`;
       }
     },
-    // Demande changement altitude
+    // Altitude change request
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       if (commLang === 'fr') {
         return `<span class="phrase"><input type="text" placeholder="Nom contrôleur" style="display: inline; width: 120px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">, ${callsign || "Victor Juliet Zero Five"}, demande montée <input type="text" placeholder="altitude demandée" style="display: inline; width: 120px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">.</span>`;
@@ -754,7 +754,7 @@ const phrases = {
         return `<span class="phrase"><input type="text" placeholder="Controller name" style="display: inline; width: 120px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">, ${callsign || "Victor Juliet Zero Five"}, request climb <input type="text" placeholder="requested altitude" style="display: inline; width: 120px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">.</span>`;
       }
     },
-    // Demande cap direct
+    // Direct heading request
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       if (commLang === 'fr') {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, demande cap <input type="text" id="headingInput" placeholder="360" style="display: inline; width: 60px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">° direct.</span>`;
@@ -762,7 +762,7 @@ const phrases = {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, request heading <input type="text" id="headingInput" placeholder="360" style="display: inline; width: 60px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">° direct.</span>`;
       }
     },
-    // Demande cap pour point inconnu (cartes non à jour)
+    // Request heading for unknown waypoint (outdated charts)
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       if (chartsStatus === 'outdated') {
         if (commLang === 'fr') {
@@ -771,10 +771,10 @@ const phrases = {
           return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, I don't have waypoint <input type="text" id="navPointInput" placeholder="waypoint name" style="display: inline; width: 120px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">, request direct heading.</span>`;
         }
       } else {
-        return null; // N'affiche pas cette phrase si les cartes sont à jour
+        return null; // Hide this phrase when the charts are up to date
       }
     },
-    // Contact approche
+    // Approach contact
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       let altText = formatAltitude(alt, altType, commLang) || (commLang === 'fr' ? "niveau actuel" : "current level");
       if (commLang === 'fr') {
@@ -783,25 +783,25 @@ const phrases = {
         return `<span class="phrase">${arr} Approach, ${callsign || "Victor Juliet Zero Five"}, ${altText}, <input type="text" id="positionInput" placeholder="position" style="display: inline; width: 120px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">, request ${flightType.toUpperCase()} approach ${arr}.</span>`;
       }
     },
-    // Demande approche directe
+    // Direct approach request
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => `<span class="phrase">Approche ${arr}, demande approche directe piste ${rArr}, ${callsign || "Victor Juliet Zero Five"}.</span>`,
-    // Intégration circuit
+    // Circuit integration
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => `<span class="phrase">Tour ${arr}, intégration vent ${lr === "left" ? "gauche" : "droite"} piste ${rArr}, ${callsign || "Victor Juliet Zero Five"}.</span>`,
     // Base leg
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => `<span class="phrase">Tour ${arr}, base piste ${rArr}, ${callsign || "Victor Juliet Zero Five"}.</span>`,
-    // Finale
+    // Final
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => `<span class="phrase">Tour ${arr}, finale piste ${rArr}, demande clearance atterrissage, ${callsign || "Victor Juliet Zero Five"}.</span>`,
-    // Atterrissage et demande guidage au sol
+    // Landing and ground guidance request
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       let parkingText = parking ? " parking " + parking : " au parking";
       return `<span class="phrase">Tour ${arr}, atterri, demande guidage au sol${parkingText}, ${callsign || "Victor Juliet Zero Five"}.</span>`;
     },
-    // Libération piste
+    // Runway vacated
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       let parkingText = parking ? " parking " + parking : " au parking";
       return `<span class="phrase">Tour ${arr}, piste ${rArr} dégagée, demande roulage${parkingText}, ${callsign || "Victor Juliet Zero Five"}.</span>`;
     },
-    // Communications générales...
+    // General communications...
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => `<span class="phrase">Tour ${dep}, test radio, ${callsign || "Victor Juliet Zero Five"}.</span>`,
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       if (commLang === 'fr') {
@@ -817,7 +817,7 @@ const phrases = {
         return `<span class="phrase">Speak slower please, ${callsign || "Victor Juliet Zero Five"}.</span>`;
       }
     },
-    // Phrase vide pour faire place au titre "Urgences" à l'index 23
+    // Empty phrase that leaves room for the "Urgences" title at index 23
     () => null,
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       if (commLang === 'fr') {
@@ -853,7 +853,7 @@ const phrases = {
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo) => {
       return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, ready for push and start.</span>`;
     },
-    // Push and start facing (nouveau menu déroulant)
+    // Push and start facing (drop-down)
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus, parkingDep, atisInfo) => {
       return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, push and start facing <select id="pushDirectionSelectEn" onchange="updatePushPhrase()" style="display: inline; width: auto; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc;"><option value="">---</option><option value="east">East</option><option value="west">West</option><option value="north">North</option><option value="south">South</option></select>.</span>`;
     },
@@ -894,7 +894,7 @@ const phrases = {
       if (chartsStatus === 'outdated') {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, I don't have waypoint <input type="text" id="navPointInputEn" placeholder="waypoint name" style="display: inline; width: 120px; padding: 2px; margin: 0 2px; font-size: 0.9em; background: white; border: 1px solid #ccc; border-radius: 3px;">, request direct heading.</span>`;
       } else {
-        return null; // N'affiche pas cette phrase si les cartes sont à jour
+        return null; // Hide this phrase when the charts are up to date
       }
     },
     // Approach contact
@@ -936,7 +936,7 @@ const phrases = {
         return `<span class="phrase">${callsign || "Victor Juliet Zero Five"}, speak slower please.</span>`;
       }
     },
-    // Phrase vide pour faire place au titre "Emergencies" à l'index 23
+    // Empty phrase that leaves room for the "Emergencies" title at index 23
     () => null,
     (dep, arr, rDep, rArr, alt, takeoffHeading, lr, parking, callsign, squawk, altType, flightType, chartsStatus) => {
       if (commLang === 'fr') {
@@ -982,12 +982,12 @@ const stepTitles = {
   ]
 };
 
-// Fonction pour convertir l'altitude en format correct
+// Format the altitude
 function formatAltitude(alt, altType, language = 'fr') {
   if (!alt) return language === 'fr' ? "niveau demandé" : "requested level";
   
   if (altType === 'fl') {
-    // Pour Flight Level, on divise par 100 et on arrondit
+    // Flight level: divide by 100 and round
     const flNumber = Math.round(parseInt(alt) / 100);
     if (flNumber < 10) {
       return `FL${flNumber.toString().padStart(3, '0')}`; // FL045, FL065, etc.
@@ -1019,7 +1019,7 @@ function getQNHValue() {
 function setAltitudeType(type) {
   altitudeType = type;
   
-  // Mise à jour des petits boutons
+  // Update the small buttons
   const feetBtn = document.getElementById('alt-type-feet');
   const flBtn = document.getElementById('alt-type-fl');
   
@@ -1028,7 +1028,7 @@ function setAltitudeType(type) {
     flBtn.classList.toggle('active', type === 'fl');
   }
   
-  // Réaffiche les phrases si déjà générées
+  // Show the phrases again if they were already generated
   if (document.getElementById('output').innerHTML.trim()) {
     generatePhrases(null);
   }
@@ -1041,7 +1041,7 @@ function setFlightType(type) {
   updateInfoText();
   updateTitle();
   
-  // Réaffiche les phrases si déjà générées
+  // Show the phrases again if they were already generated
   if (document.getElementById('output').innerHTML.trim()) {
     generatePhrases(null);
   }
@@ -1053,7 +1053,7 @@ function setChartsStatus(status) {
   document.getElementById('charts-outdated').classList.toggle('active', status === 'outdated');
   updateInfoText();
   
-  // Réaffiche les phrases si déjà générées
+  // Show the phrases again if they were already generated
   if (document.getElementById('output').innerHTML.trim()) {
     generatePhrases(null);
   }
@@ -1078,7 +1078,7 @@ function setSiteLang(lang) {
   updateTitle();
   updateInfoText();
   
-  // Labels et placeholders
+  // Labels and placeholders
   document.querySelectorAll('label').forEach(label => {
     if (label.dataset[lang]) label.textContent = label.dataset[lang];
   });
@@ -1094,7 +1094,7 @@ function setSiteLang(lang) {
     if (btn.dataset[lang]) btn.textContent = btn.dataset[lang];
   });
   
-  // Réaffiche les phrases si déjà générées
+  // Show the phrases again if they were already generated
   if (document.getElementById('output').innerHTML.trim()) {
     generatePhrases(null);
   }
@@ -1105,7 +1105,7 @@ function setCommLang(lang) {
   document.getElementById('comm-fr').classList.toggle('active', lang === 'fr');
   document.getElementById('comm-en').classList.toggle('active', lang === 'en');
   
-  // Réaffiche les phrases si déjà générées
+  // Show the phrases again if they were already generated
   if (document.getElementById('output').innerHTML.trim()) {
     generatePhrases(null);
   }
@@ -1122,12 +1122,12 @@ function generatePhrases(event) {
   const rDep = document.getElementById("runwayDep").value.trim();
   const rArr = document.getElementById("runwayArr").value.trim();
   const alt = document.getElementById("altitude").value.trim();
-  const lr = "left"; // Valeur par défaut car le champ leftRight n'existe plus
+  const lr = "left"; // Default value: the leftRight field no longer exists
   const parking = document.getElementById("parking").value.trim();
   const squawk = document.getElementById("squawk").value.trim();
   const qnh = getQNHValue();
 
-  // Validation des champs obligatoires UNIQUEMENT
+  // Validate the required fields only
   if (!depName) {
     alert(siteLang === 'fr' ? 'L\'aéroport de départ est obligatoire.' : 'Departure airport is required.');
     return;
@@ -1153,7 +1153,7 @@ function generatePhrases(event) {
     return;
   }
   
-  // Le callsign, l'altitude et le QNH sont OPTIONNELS - pas de validation
+  // Callsign, altitude and QNH are optional: no validation
 
   const key = `${flightType}_${chartsStatus}`;
   const phraseList = phrases[commLang];
@@ -1162,34 +1162,34 @@ function generatePhrases(event) {
 
   let html = "";
   for(let i = 0; i < phraseList.length; i++) {
-    // Générer la phrase d'abord pour vérifier si elle est null
+    // Build the phrase first to check whether it is null
     const phraseResult = phraseList[i](depName, arrName, rDep, rArr, alt, "", lr, parking, callsign, squawk, altitudeType, flightType, chartsStatus, parkingDep, atisInfo, qnh);
     
-    // Si la phrase retourne null, on ne l'affiche pas
+    // A null phrase is not shown
     if (phraseResult === null) {
       continue;
     }
     
-    // Afficher le titre de section si il existe
+    // Show the section title if there is one
     if (stepList[i]) {
       html += stepList[i]();
     }
-    // Afficher la phrase
+    // Show the phrase
     html += `<details><summary>${explainList[i]}</summary>${phraseResult}</details>`;
   }
 
   document.getElementById("output").innerHTML = html;
 }
 
-// Fonction pour mettre à jour la phrase push and start en temps réel
+// Update the push and start phrase live
 function updatePushPhrase() {
-  // Pas besoin de régénérer toutes les phrases, juste mettre à jour visuellement
-  // La phrase se met à jour automatiquement via le select intégré
+  // No need to generate every phrase again
+  // The built-in select updates the phrase by itself
 }
 
 // Initialisation
 setSiteLang('fr');
-setCommLang('en');  // ANGLAIS par défaut pour les communications radio
+setCommLang('en');  // radio calls are in English by default
 setFlightType('ifr');
 setChartsStatus('outdated');
 setAltitudeType('feet');

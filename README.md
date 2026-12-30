@@ -3,109 +3,24 @@
 </p>
 
 <p align="center">
-  <a href="https://estemobs.github.io/vfr-radio-phrase-guide/"><img alt="Demo en ligne" src="https://img.shields.io/badge/demo-en%20ligne-0066cc?style=for-the-badge"></a>
-  <img alt="Licence" src="https://img.shields.io/badge/licence-MIT-004a99?style=for-the-badge">
-  <img alt="FR%2FEN" src="https://img.shields.io/badge/langues-FR%20%2F%20EN-dc3545?style=for-the-badge">
+  <a href="https://estemobs.github.io/vfr-radio-phrase-guide/"><img alt="Online demo" src="https://img.shields.io/badge/demo-online-0066cc?style=for-the-badge"></a>
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-004a99?style=for-the-badge">
+  <img alt="French and English" src="https://img.shields.io/badge/languages-FR%20%2F%20EN-dc3545?style=for-the-badge">
 </p>
 
 <p align="center">
   <b>👉 <a href="https://estemobs.github.io/vfr-radio-phrase-guide/">estemobs.github.io/vfr-radio-phrase-guide</a> 👈</b>
 </p>
 
-<p align="center">
-  <a href="#-fr">🇫🇷 Français</a> · <a href="#-en">🇬🇧 English</a>
-</p>
-
-## Aperçu / Preview
+## Preview
 
 <table>
 <tr>
-<td align="center" width="33%"><img src="screenshots/home.png" alt="Écran d'accueil"><br><sub>Accueil</sub></td>
-<td align="center" width="33%"><img src="screenshots/unicom.png" alt="Générateur UNICOM"><br><sub>UNICOM</sub></td>
-<td align="center" width="33%"><img src="screenshots/atc.png" alt="Générateur ATC"><br><sub>ATC</sub></td>
+<td align="center" width="33%"><img src="screenshots/home.png" alt="Home screen"><br><sub>Home</sub></td>
+<td align="center" width="33%"><img src="screenshots/unicom.png" alt="UNICOM generator"><br><sub>UNICOM</sub></td>
+<td align="center" width="33%"><img src="screenshots/atc.png" alt="ATC generator"><br><sub>ATC</sub></td>
 </tr>
 </table>
-
-<a id="-fr"></a>
-
-# Guide des phrases radio VFR (UNICOM)
-
-## Description
-
-Ce projet est un générateur interactif de phrases radio VFR pour l’auto-information (UNICOM), destiné aux pilotes VFR en France et à l’international.  
-Il permet de générer rapidement les annonces radio types pour chaque phase du vol, en français ou en anglais, avec des explications claires et des cas particuliers (remise de gaz, changement de destination, mayday, etc.).
-
-## Fonctionnalités
-
-- Génération automatique des phrases radio selon vos paramètres (aéroports, piste, altitude, etc.)
-- Choix de la langue du site (français/anglais) et de la langue des communications radio (français/anglais)
-- Explications détaillées pour chaque étape et situation particulière
-- Catégorie "Facultatif" pour les situations spéciales (test radio, changement de destination, remise de gaz, mayday, etc.)
-- Interface simple et accessible depuis un navigateur
-
-## Installation
-
-1. **Cloner le dépôt ou télécharger les fichiers**
-   ```bash
-   git clone <url-du-repo>
-   ```
-   ou téléchargez et extrayez l’archive ZIP.
-
-2. **Ouvrir le projet**
-   - Ouvrez le dossier du projet dans votre éditeur ou gestionnaire de fichiers.
-
-3. **Lancer l’application**
-   - Ouvrez le fichier `index.html` dans votre navigateur web préféré (aucune installation supplémentaire n’est nécessaire).
-
-## Utilisation
-
-1. **Remplissez les champs du formulaire** :
-   - Callsign (optionnel, un indicatif par défaut sera utilisé si vide)
-   - Départ et arrivée (nom des aéroports)
-   - Piste, cap, altitude, vent arrière (left/right), place de parking
-
-2. **Choisissez la langue du site et la langue des communications radio** :
-   - Utilisez les boutons en haut de page pour basculer entre français et anglais.
-
-3. **Cliquez sur "Générer les phrases radio"** :
-   - Les phrases types s’affichent, classées par étape du vol et accompagnées d’explications.
-   - Une section "Facultatif / Situations particulières" propose les annonces pour les cas spéciaux (test radio, changement de destination, remise de gaz, touch & go, arrêt complet, urgence).
-
-## Exemples de situations couvertes
-
-- Départ : mise en route, roulage, backtrack, décollage
-- En route : sortie de zone, position
-- Arrivée : 10 NM, vent arrière, base, finale, dégagement piste, roulage parking
-- Facultatif : test radio, changement de destination, remise de gaz, touch & go, arrêt complet, mayday
-
-## Roadmap
-
-- [x] Déploiement en ligne (GitHub Pages)
-- [x] Mode PWA installable, pour un usage hors-ligne en vol
-
-## Contribution
-
-Les contributions sont les bienvenues !  
-N’hésitez pas à proposer des améliorations, corriger des bugs ou ajouter de nouveaux cas radio.
-
-1. Forkez le projet
-2. Créez une branche pour votre fonctionnalité (`git checkout -b feature/ma-fonctionnalite`)
-3. Commitez vos modifications (`git commit -am 'Ajout de ma fonctionnalité'`)
-4. Poussez la branche (`git push origin feature/ma-fonctionnalite`)
-5. Ouvrez une Pull Request
-
-## Licence
-
-Ce projet est open-source, sous licence MIT.
-
----
-
-**Auteur :**  
-Développé pour aider les pilotes VFR à préparer et standardiser leurs communications radio en auto-info/UNICOM.
-
----
-
-<a id="-en"></a>
 
 # VFR Radio Phrase Guide (UNICOM)
 
@@ -121,6 +36,8 @@ It allows you to quickly generate standard radio calls for each flight phase, in
 - Detailed explanations for each step and special situation
 - "Optional" category for special situations (radio check, destination change, go-around, mayday, etc.)
 - Simple interface accessible from any browser
+
+The French radio phrases and the French interface are part of the tool: they stay in French on purpose.
 
 ## Installation
 

@@ -294,7 +294,7 @@ const stepTitles = {
   ]
 };
 
-// Ajout des explications et phrases facultatives
+// Add the explanations and the optional phrases
 const facultatifExplanations = {
   fr: [
     "Test radio.",
@@ -359,7 +359,7 @@ function setSiteLang(lang) {
   document.getElementById('site-fr').classList.toggle('active', lang === 'fr');
   document.getElementById('site-en').classList.toggle('active', lang === 'en');
   document.getElementById('main-title').textContent = lang === 'fr' ? "Guide des phrases radio VFR (UNICOM)" : "VFR Radio Phrase Guide (UNICOM)";
-  // Labels et placeholders
+  // Labels and placeholders
   document.querySelectorAll('label').forEach(label => {
     if (label.dataset[lang]) label.textContent = label.dataset[lang];
   });
@@ -372,7 +372,7 @@ function setSiteLang(lang) {
   document.getElementById('degree').placeholder = lang === 'fr' ? "Ex: 045" : "Ex: 045";
   document.getElementById('altitude').placeholder = lang === 'fr' ? "Ex: 3500" : "Ex: 3500";
   document.getElementById('parking').placeholder = lang === 'fr' ? "Ex: G23" : "Ex: G23";
-  // Réaffiche les phrases si déjà générées
+  // Show the phrases again if they were already generated
   if (document.getElementById('output').innerHTML.trim()) {
     generatePhrases();
   }
@@ -382,7 +382,7 @@ function setCommLang(lang) {
   commLang = lang;
   document.getElementById('comm-fr').classList.toggle('active', lang === 'fr');
   document.getElementById('comm-en').classList.toggle('active', lang === 'en');
-  // Réaffiche les phrases si déjà générées
+  // Show the phrases again if they were already generated
   if (document.getElementById('output').innerHTML.trim()) {
     generatePhrases();
   }
